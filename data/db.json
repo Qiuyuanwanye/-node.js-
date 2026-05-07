@@ -1,0 +1,326 @@
+{
+  "admins": [
+    {
+      "id": "ADM001",
+      "username": "admin",
+      "name": "系统管理员",
+      "role": "超级管理员",
+      "grid": "全社区",
+      "enabled": true,
+      "salt": "community-admin-2026",
+      "passwordHash": "0a5b64a00c5b6c6bb4d1b19b7e54b0bdef771f4cee361b1ec4480d33706b608f",
+      "lastLoginAt": "2026-05-07T10:05:28.981Z"
+    }
+  ],
+  "residents": [
+    {
+      "id": "R001",
+      "name": "张建国",
+      "gender": "男",
+      "age": 72,
+      "phone": "13800010001",
+      "idCard": "110101195401010011",
+      "address": "幸福里 1 栋 1 单元 301",
+      "householdId": "H001",
+      "grid": "第一网格",
+      "politicalStatus": "群众",
+      "occupation": "退休教师",
+      "health": "高血压",
+      "tags": [
+        "独居老人",
+        "慢病随访"
+      ],
+      "status": "常住",
+      "lastVisit": "2026-04-18",
+      "remark": "需每月电话回访，关注用药情况。"
+    },
+    {
+      "id": "R002",
+      "name": "李芳",
+      "gender": "女",
+      "age": 34,
+      "phone": "13800010002",
+      "idCard": "110101199203150022",
+      "address": "幸福里 2 栋 2 单元 602",
+      "householdId": "H002",
+      "grid": "第二网格",
+      "politicalStatus": "党员",
+      "occupation": "社区志愿者",
+      "health": "良好",
+      "tags": [
+        "志愿者"
+      ],
+      "status": "常住",
+      "lastVisit": "2026-05-02",
+      "remark": "参与助老送餐服务。"
+    },
+    {
+      "id": "R003",
+      "name": "王海",
+      "gender": "男",
+      "age": 45,
+      "phone": "13800010003",
+      "idCard": "110101198105200033",
+      "address": "桂花苑 5 栋 1 单元 1201",
+      "householdId": "H003",
+      "grid": "第三网格",
+      "politicalStatus": "群众",
+      "occupation": "个体经营",
+      "health": "良好",
+      "tags": [
+        "流动人口"
+      ],
+      "status": "暂住",
+      "lastVisit": "2026-03-26",
+      "remark": "经营便利店，夜间营业。"
+    },
+    {
+      "id": "R004",
+      "name": "赵敏",
+      "gender": "女",
+      "age": 61,
+      "phone": "13800010004",
+      "idCard": "110101196505080044",
+      "address": "桂花苑 3 栋 3 单元 502",
+      "householdId": "H004",
+      "grid": "第二网格",
+      "politicalStatus": "群众",
+      "occupation": "退休",
+      "health": "糖尿病",
+      "tags": [
+        "慢病随访",
+        "低保家庭"
+      ],
+      "status": "常住",
+      "lastVisit": "2026-04-05",
+      "remark": "已纳入民政救助台账。"
+    },
+    {
+      "id": "R005",
+      "name": "陈晓",
+      "gender": "男",
+      "age": 28,
+      "phone": "13800010005",
+      "idCard": "110101199803110055",
+      "address": "阳光花园 8 栋 2 单元 908",
+      "householdId": "H005",
+      "grid": "第一网格",
+      "politicalStatus": "共青团员",
+      "occupation": "软件工程师",
+      "health": "良好",
+      "tags": [
+        "新就业群体"
+      ],
+      "status": "常住",
+      "lastVisit": "2026-05-01",
+      "remark": "可参与数字便民服务志愿活动。"
+    },
+    {
+      "id": "R006",
+      "name": "刘梅",
+      "gender": "女",
+      "age": 39,
+      "phone": "13800010006",
+      "idCard": "110101198708160066",
+      "address": "阳光花园 6 栋 1 单元 401",
+      "householdId": "H006",
+      "grid": "第三网格",
+      "politicalStatus": "群众",
+      "occupation": "外卖骑手",
+      "health": "良好",
+      "tags": [
+        "新就业群体",
+        "志愿者"
+      ],
+      "status": "常住",
+      "lastVisit": "2026-04-28",
+      "remark": "熟悉周边楼栋，可加入应急联络队。"
+    }
+  ],
+  "households": [
+    {
+      "id": "H001",
+      "building": "幸福里 1 栋",
+      "unit": "1 单元",
+      "room": "301",
+      "head": "张建国",
+      "members": 1,
+      "type": "独居",
+      "grid": "第一网格"
+    },
+    {
+      "id": "H002",
+      "building": "幸福里 2 栋",
+      "unit": "2 单元",
+      "room": "602",
+      "head": "李芳",
+      "members": 3,
+      "type": "普通家庭",
+      "grid": "第二网格"
+    },
+    {
+      "id": "H003",
+      "building": "桂花苑 5 栋",
+      "unit": "1 单元",
+      "room": "1201",
+      "head": "王海",
+      "members": 2,
+      "type": "租住",
+      "grid": "第三网格"
+    },
+    {
+      "id": "H004",
+      "building": "桂花苑 3 栋",
+      "unit": "3 单元",
+      "room": "502",
+      "head": "赵敏",
+      "members": 2,
+      "type": "低保家庭",
+      "grid": "第二网格"
+    },
+    {
+      "id": "H005",
+      "building": "阳光花园 8 栋",
+      "unit": "2 单元",
+      "room": "908",
+      "head": "陈晓",
+      "members": 1,
+      "type": "普通家庭",
+      "grid": "第一网格"
+    }
+  ],
+  "visits": [
+    {
+      "id": "V001",
+      "residentId": "R001",
+      "residentName": "张建国",
+      "worker": "周网格员",
+      "date": "2026-04-18",
+      "method": "入户走访",
+      "result": "已确认血压稳定，提醒按时复诊。",
+      "followUp": "2026-05-18",
+      "status": "待跟进"
+    },
+    {
+      "id": "V002",
+      "residentId": "R004",
+      "residentName": "赵敏",
+      "worker": "刘社工",
+      "date": "2026-04-05",
+      "method": "电话回访",
+      "result": "救助金已到账，需协助预约体检。",
+      "followUp": "2026-05-10",
+      "status": "待跟进"
+    },
+    {
+      "id": "V003",
+      "residentId": "R002",
+      "residentName": "李芳",
+      "worker": "陈网格员",
+      "date": "2026-05-02",
+      "method": "社区面谈",
+      "result": "确认志愿服务排班。",
+      "followUp": "",
+      "status": "已完成"
+    }
+  ],
+  "requests": [
+    {
+      "id": "Q001",
+      "residentName": "赵敏",
+      "phone": "13800010004",
+      "category": "医疗协助",
+      "content": "希望协助预约社区医院慢病复查。",
+      "priority": "紧急",
+      "date": "2026-05-06",
+      "handler": "刘社工",
+      "status": "处理中"
+    },
+    {
+      "id": "Q002",
+      "residentName": "王海",
+      "phone": "13800010003",
+      "category": "物业维修",
+      "content": "楼道照明灯损坏，夜间通行不便。",
+      "priority": "普通",
+      "date": "2026-05-04",
+      "handler": "物业联络员",
+      "status": "待受理"
+    },
+    {
+      "id": "Q003",
+      "residentName": "李芳",
+      "phone": "13800010002",
+      "category": "志愿服务",
+      "content": "申请加入周末助老送餐排班。",
+      "priority": "普通",
+      "date": "2026-05-02",
+      "handler": "陈网格员",
+      "status": "已办结"
+    }
+  ],
+  "careTasks": [
+    {
+      "id": "T001",
+      "residentId": "R001",
+      "residentName": "张建国",
+      "type": "慢病随访",
+      "dueDate": "2026-05-18",
+      "worker": "周网格员",
+      "status": "待执行",
+      "note": "电话确认血压和复诊情况。"
+    },
+    {
+      "id": "T002",
+      "residentId": "R004",
+      "residentName": "赵敏",
+      "type": "民政救助",
+      "dueDate": "2026-05-10",
+      "worker": "刘社工",
+      "status": "进行中",
+      "note": "协助预约体检。"
+    },
+    {
+      "id": "T003",
+      "residentId": "R006",
+      "residentName": "刘梅",
+      "type": "新就业群体服务",
+      "dueDate": "2026-05-14",
+      "worker": "陈网格员",
+      "status": "待执行",
+      "note": "邀请参加骑手驿站需求座谈。"
+    }
+  ],
+  "activities": [
+    {
+      "id": "A001",
+      "title": "五月便民义诊",
+      "date": "2026-05-12",
+      "place": "社区党群服务中心",
+      "organizer": "社区卫生服务站",
+      "capacity": 80,
+      "enrolled": 46,
+      "status": "报名中"
+    },
+    {
+      "id": "A002",
+      "title": "反诈宣传进楼栋",
+      "date": "2026-05-20",
+      "place": "幸福里小广场",
+      "organizer": "社区警务室",
+      "capacity": 120,
+      "enrolled": 72,
+      "status": "筹备中"
+    },
+    {
+      "id": "A003",
+      "title": "新就业群体暖心茶话会",
+      "date": "2026-05-24",
+      "place": "骑手友好驿站",
+      "organizer": "社区工会联合会",
+      "capacity": 40,
+      "enrolled": 18,
+      "status": "报名中"
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>基于 Node.js 的社区人员信息管理系统</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <section id="loginView" class="login-view">
+      <div class="login-shell">
+        <div class="login-intro">
+          <div class="login-brand">
+            <span>社</span>
+            <div>
+              <strong>社区人员信息管理系统</strong>
+              <small>幸福街道 · 智慧社区</small>
+            </div>
+          </div>
+          <h1>网格服务、居民档案、民生诉求一屏掌握</h1>
+          <p>围绕居民、住户、走访、活动和关怀任务建立社区日常治理台账，让管理员更快发现重点事项。</p>
+          <div class="login-metrics">
+            <div><strong>3</strong><span>责任网格</span></div>
+            <div><strong>6</strong><span>服务标签</span></div>
+            <div><strong>24h</strong><span>诉求跟进</span></div>
+          </div>
+        </div>
+        <form id="loginForm" class="login-card">
+          <span class="form-kicker">管理员入口</span>
+          <h2>登录工作台</h2>
+          <label>账号<input name="username" value="admin" autocomplete="username" required></label>
+          <label>密码<input name="password" type="password" value="admin123" autocomplete="current-password" required></label>
+          <button class="primary-btn wide" type="submit">登录系统</button>
+          <p class="login-hint">默认账号：admin / admin123</p>
+        </form>
+      </div>
+    </section>
+
+    <div id="appView" class="app-view" hidden>
+      <aside class="side-nav">
+        <div class="brand-line">
+          <span class="brand-mark">社</span>
+          <div>
+            <p>幸福街道 · 智慧社区</p>
+            <h1>社区人员信息管理系统</h1>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="后台导航">
+          <button class="active" type="button" data-view="dashboard">看板</button>
+          <button type="button" data-view="residents">居民</button>
+          <button type="button" data-view="operations">走访诉求</button>
+          <button type="button" data-view="care">关怀任务</button>
+          <button type="button" data-view="assets">住户活动</button>
+        </nav>
+
+        <div class="side-summary">
+          <p>今日值守</p>
+          <strong id="sideAdmin">管理员</strong>
+          <span>覆盖第一、第二、第三网格</span>
+          <div class="side-stats">
+            <div><b id="sideResidents">0</b><small>居民</small></div>
+            <div><b id="sidePending">0</b><small>待办</small></div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="app-main">
+      <header class="app-header">
+        <div>
+          <p class="page-kicker">幸福街道 · 智慧社区</p>
+          <h1 id="pageTitle">工作看板</h1>
+        </div>
+        <div class="admin-box">
+          <span id="adminName">管理员</span>
+          <button id="logoutBtn" class="ghost-btn" type="button">退出</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section id="viewDashboard" class="view active">
+          <div class="dashboard-hero">
+            <div>
+              <span class="section-kicker">运营概览</span>
+              <h2>社区治理工作台</h2>
+              <p>聚合居民档案、重点关怀、民生诉求和活动报名，优先呈现需要跟进的事项。</p>
+            </div>
+            <div class="quick-actions">
+              <button id="newResidentBtn" class="primary-btn" type="button">新增居民</button>
+              <button id="newVisitBtn" class="ghost-btn" type="button">新增走访</button>
+              <button id="newRequestBtn" class="ghost-btn" type="button">登记诉求</button>
+              <button id="newCareTaskBtn" class="ghost-btn" type="button">创建关怀任务</button>
+              <button id="exportBtn" class="ghost-btn" type="button">导出居民</button>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="overview-card strong-card">
+              <span>社区概况</span>
+              <strong id="overviewCommunity">0 户 / 0 人</strong>
+              <p id="overviewCommunityMeta">网格与住户数据加载中</p>
+            </article>
+            <article class="overview-card">
+              <span>今日待办</span>
+              <strong id="overviewTodo">0</strong>
+              <p id="overviewTodoMeta">诉求、走访、关怀任务</p>
+            </article>
+            <article class="overview-card risk-card">
+              <span>重点风险</span>
+              <strong id="overviewRisk">0</strong>
+              <p id="overviewRiskMeta">紧急诉求与待跟进记录</p>
+            </article>
+            <article class="overview-card service-card">
+              <span>服务进度</span>
+              <strong id="overviewProgress">0%</strong>
+              <p id="overviewProgressMeta">任务办结与活动组织</p>
+            </article>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>居民档案</span>
+              <strong id="statResidents">0</strong>
+              <small id="statResidentsMeta">覆盖全部网格</small>
+            </article>
+            <article class="stat-card amber">
+              <span>重点关怀</span>
+              <strong id="statCare">0</strong>
+              <small id="statCareMeta">需持续服务</small>
+            </article>
+            <article class="stat-card red">
+              <span>待跟进走访</span>
+              <strong id="statVisits">0</strong>
+              <small id="statVisitsMeta">需要网格员处理</small>
+            </article>
+            <article class="stat-card blue">
+              <span>未办结诉求</span>
+              <strong id="statRequests">0</strong>
+              <small id="statRequestsMeta">民生问题流转中</small>
+            </article>
+            <article class="stat-card purple">
+              <span>关怀任务</span>
+              <strong id="statTasks">0</strong>
+              <small id="statTasksMeta">待执行或进行中</small>
+            </article>
+            <article class="stat-card">
+              <span>活动报名</span>
+              <strong id="statEnrolled">0</strong>
+              <small id="statEnrolledMeta">居民参与人次</small>
+            </article>
+          </div>
+
+          <div class="layout-grid">
+            <article class="panel">
+              <div class="panel-title">
+                <h2>网格人口</h2>
+                <span>按片区汇总</span>
+              </div>
+              <div id="gridBars" class="bar-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h2>年龄结构</h2>
+                <span>社区画像</span>
+              </div>
+              <div id="ageSummary" class="age-row"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h2>服务进度</h2>
+                <span>任务与诉求闭环</span>
+              </div>
+              <div id="serviceProgress" class="progress-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h2>活动热度</h2>
+                <span>报名容量</span>
+              </div>
+              <div id="activityPulse" class="compact-list"></div>
+            </article>
+            <article class="panel wide-panel">
+              <div class="panel-title">
+                <h2>今日关注</h2>
+                <span>诉求与任务</span>
+              </div>
+              <div id="focusList" class="compact-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="viewResidents" class="view">
+          <div class="toolbar page-toolbar">
+            <div>
+              <span class="section-kicker">人员台账</span>
+              <h2>居民档案</h2>
+              <p>基础信息、居住状态、重点服务标签</p>
+            </div>
+            <div class="filters">
+              <input id="keywordInput" type="search" placeholder="搜索姓名、电话、地址">
+              <select id="gridFilter">
+                <option value="">全部网格</option>
+                <option>第一网格</option>
+                <option>第二网格</option>
+                <option>第三网格</option>
+              </select>
+              <select id="statusFilter">
+                <option value="">全部状态</option>
+                <option>常住</option>
+                <option>暂住</option>
+                <option>迁出</option>
+              </select>
+              <select id="tagFilter">
+                <option value="">全部标签</option>
+                <option>独居老人</option>
+                <option>慢病随访</option>
+                <option>低保家庭</option>
+                <option>志愿者</option>
+                <option>流动人口</option>
+                <option>新就业群体</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>居民</th>
+                  <th>联系方式</th>
+                  <th>住址网格</th>
+                  <th>服务标签</th>
+                  <th>健康走访</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="residentTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="viewOperations" class="view">
+          <div class="toolbar page-toolbar">
+            <div>
+              <span class="section-kicker">事务流转</span>
+              <h2>走访诉求</h2>
+              <p>跟踪网格走访记录与民生诉求办理状态</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-title">
+                <h2>网格走访</h2>
+                <button class="small-btn" type="button" data-open="visit">新增</button>
+              </div>
+              <div id="visitList" class="compact-list timeline"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h2>民生诉求</h2>
+                <button class="small-btn" type="button" data-open="request">登记</button>
+              </div>
+              <div id="requestList" class="compact-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="viewCare" class="view">
+          <div class="toolbar page-toolbar">
+            <div>
+              <span class="section-kicker">服务闭环</span>
+              <h2>关怀任务</h2>
+              <p>独居、低保、慢病、新就业群体等服务闭环</p>
+            </div>
+            <button class="primary-btn" type="button" data-open="care">创建任务</button>
+          </div>
+          <div id="careTaskList" class="task-grid"></div>
+        </section>
+
+        <section id="viewAssets" class="view">
+          <div class="toolbar page-toolbar">
+            <div>
+              <span class="section-kicker">社区资源</span>
+              <h2>住户活动</h2>
+              <p>维护楼栋住户台账，观察活动容量与报名状态</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-title">
+                <h2>家庭住户</h2>
+                <span>楼栋房屋台账</span>
+              </div>
+              <div id="householdList" class="compact-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h2>社区活动</h2>
+                <span>报名统计</span>
+              </div>
+              <div id="activityList" class="compact-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+      </div>
+    </div>
+
+    <dialog id="residentDialog">
+      <form id="residentForm" method="dialog">
+        <div class="dialog-head">
+          <h2 id="residentDialogTitle">新增居民档案</h2>
+          <button class="icon-btn" type="button" data-close="resident">×</button>
+        </div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>姓名<input name="name" required></label>
+          <label>性别<select name="gender"><option>男</option><option>女</option></select></label>
+          <label>年龄<input name="age" type="number" min="0" max="120" required></label>
+          <label>联系电话<input name="phone" required></label>
+          <label>身份证号<input name="idCard"></label>
+          <label>住户编号<input name="householdId" placeholder="如 H001"></label>
+          <label>所属网格<select name="grid"><option>第一网格</option><option>第二网格</option><option>第三网格</option></select></label>
+          <label>居住状态<select name="status"><option>常住</option><option>暂住</option><option>迁出</option></select></label>
+          <label>政治面貌<input name="politicalStatus" value="群众"></label>
+          <label>职业<input name="occupation"></label>
+          <label>健康情况<input name="health" value="良好"></label>
+          <label>最近走访<input name="lastVisit" type="date"></label>
+          <label class="full">居住地址<input name="address" required></label>
+          <label class="full">服务标签<input name="tags" placeholder="独居老人,慢病随访"></label>
+          <label class="full">备注<textarea name="remark"></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" data-close="resident">取消</button>
+          <button class="primary-btn" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="visitDialog">
+      <form id="visitForm" method="dialog">
+        <div class="dialog-head">
+          <h2>新增走访记录</h2>
+          <button class="icon-btn" type="button" data-close="visit">×</button>
+        </div>
+        <div class="form-grid">
+          <label>走访对象<input name="residentName" list="residentNames" required></label>
+          <label>网格员/社工<input name="worker" required></label>
+          <label>走访日期<input name="date" type="date" required></label>
+          <label>走访方式<select name="method"><option>入户走访</option><option>电话回访</option><option>社区面谈</option><option>线上联系</option></select></label>
+          <label>跟进日期<input name="followUp" type="date"></label>
+          <label>状态<select name="status"><option>待跟进</option><option>已完成</option></select></label>
+          <label class="full">走访结果<textarea name="result"></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" data-close="visit">取消</button>
+          <button class="primary-btn" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="requestDialog">
+      <form id="requestForm" method="dialog">
+        <div class="dialog-head">
+          <h2>登记民生诉求</h2>
+          <button class="icon-btn" type="button" data-close="request">×</button>
+        </div>
+        <div class="form-grid">
+          <label>诉求人<input name="residentName" list="residentNames" required></label>
+          <label>联系电话<input name="phone"></label>
+          <label>诉求类型<select name="category"><option>医疗协助</option><option>物业维修</option><option>民政救助</option><option>志愿服务</option><option>矛盾调解</option></select></label>
+          <label>优先级<select name="priority"><option>普通</option><option>紧急</option></select></label>
+          <label>登记日期<input name="date" type="date"></label>
+          <label>处理人<input name="handler"></label>
+          <label class="full">诉求内容<textarea name="content" required></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" data-close="request">取消</button>
+          <button class="primary-btn" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="careDialog">
+      <form id="careForm" method="dialog">
+        <div class="dialog-head">
+          <h2>创建关怀任务</h2>
+          <button class="icon-btn" type="button" data-close="care">×</button>
+        </div>
+        <div class="form-grid">
+          <label>服务对象<input name="residentName" list="residentNames" required></label>
+          <label>任务类型<select name="type"><option>慢病随访</option><option>独居探访</option><option>民政救助</option><option>就业服务</option><option>新就业群体服务</option></select></label>
+          <label>计划日期<input name="dueDate" type="date" required></label>
+          <label>责任人<input name="worker"></label>
+          <label>状态<select name="status"><option>待执行</option><option>进行中</option><option>已完成</option></select></label>
+          <label class="full">任务备注<textarea name="note"></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="ghost-btn" type="button" data-close="care">取消</button>
+          <button class="primary-btn" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <datalist id="residentNames"></datalist>
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

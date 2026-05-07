@@ -1,0 +1,19 @@
+{
+  "name": "community-personnel-info-system",
+  "version": "1.0.0",
+  "description": "基于 Node.js 的社区人员信息管理系统",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "check": "node --check src/server.js && node --check public/app.js"
+  },
+  "keywords": [
+    "nodejs",
+    "community",
+    "personnel",
+    "management"
+  ],
+  "author": "",
+  "license": "MIT"
+}
