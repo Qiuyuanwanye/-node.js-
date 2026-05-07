@@ -1,6 +1,6 @@
-# 基于 Node.js 的社区人员信息管理系统
+# 基于 Next.js 的社区人员信息管理系统
 
-一个无需第三方依赖即可运行的社区人员信息管理系统，包含管理员登录、居民档案、家庭住户、网格走访、民生诉求、关怀任务、社区活动和数据看板。
+一个轻量级社区人员信息管理系统，包含管理员登录、居民档案、家庭住户、网格走访、民生诉求、关怀任务、社区活动和数据看板。
 
 ## 默认管理员
 
@@ -9,21 +9,31 @@
 密码：admin123
 ```
 
-## 功能模块
+## 技术栈
 
-- 管理员登录：基于 Cookie 会话保护后台 API。
-- 数据看板：统计居民、重点关怀、待跟进走访、未办结诉求、关怀任务和活动报名。
-- 居民档案：新增、编辑、删除、搜索、按网格/状态/标签筛选。
-- 网格走访：登记走访记录，支持待跟进记录一键完成。
-- 民生诉求：登记医疗协助、物业维修、民政救助、志愿服务、矛盾调解等诉求，并推进办理状态。
-- 关怀任务：为独居老人、低保家庭、慢病随访、新就业群体创建服务任务。
-- 家庭住户：按楼栋、单元、户主、网格维护住户台账。
-- 社区活动：展示活动容量和报名人数，支持报名人数增减。
-- 数据导出：导出当前筛选后的居民数据 JSON。
+- Next.js App Router
+- React
+- Node.js Route Handler
+- 本地 JSON 数据文件：`data/db.json`
 
 ## 运行方式
 
+首次运行先安装依赖：
+
 ```bash
+npm install
+```
+
+开发模式：
+
+```bash
+npm run dev
+```
+
+生产构建与启动：
+
+```bash
+npm run build
 npm start
 ```
 
@@ -33,24 +43,21 @@ npm start
 http://localhost:3000
 ```
 
-如需指定端口：
+## 校验
 
-```powershell
-$env:PORT=4000; npm start
+```bash
+npm run check
 ```
 
 ## 项目结构
 
 ```text
-src/server.js      Node.js 后端服务、登录会话与 API
-data/db.json       示例数据与运行时数据
-public/index.html  登录页与管理后台页面
-public/styles.css  界面样式
-public/app.js      前端交互逻辑
-```
-
-## 校验
-
-```bash
-npm run check
+app/page.js                  Next.js 首页，承载现有管理端页面
+app/layout.js                全局布局与样式入口
+app/api/[...segments]/route.js Next.js API 路由入口
+src/community-api.js         登录会话、数据读写与业务 API
+data/db.json                 示例数据与运行时数据
+public/index.html            现有页面模板
+public/styles.css            界面样式
+public/app.js                前端交互逻辑
 ```

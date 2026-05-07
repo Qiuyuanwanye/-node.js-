@@ -1,15 +1,21 @@
 {
   "name": "community-personnel-info-system",
   "version": "1.0.0",
-  "description": "基于 Node.js 的社区人员信息管理系统",
-  "main": "src/server.js",
+  "description": "基于 Next.js 的社区人员信息管理系统",
+  "private": true,
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node src/server.js",
-    "check": "node --check src/server.js && node --check public/app.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "node --check public/app.js && next build"
+  },
+  "dependencies": {
+    "next": "^15.5.16",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
   },
   "keywords": [
-    "nodejs",
+    "nextjs",
     "community",
     "personnel",
     "management"

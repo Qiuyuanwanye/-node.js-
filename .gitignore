@@ -19,6 +19,7 @@ pnpm-debug.log*
 # Build and cache output
 dist/
 build/
+.next/
 coverage/
 .cache/
 .parcel-cache/
